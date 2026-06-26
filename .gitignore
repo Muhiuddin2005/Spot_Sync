@@ -1,0 +1,27 @@
+# Environment variables - NEVER commit secrets
+.env
+
+# Go build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+spotsync-api
+
+# Test cache and coverage
+*.out
+coverage.out
+
+# Go module cache
+vendor/
+
+# IDE / editor configs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
