@@ -79,6 +79,14 @@ func main() {
 	// Plug in the Centralized Error Handler
 	e.HTTPErrorHandler = handler.CustomHTTPErrorHandler
 	
+	e.GET("/", func(c echo.Context) error {
+		return c.JSON(http.StatusOK, map[string]interface{}{
+			"success": true,
+			"message": "Welcome to SpotSync API. Server is running successfully!",
+			"data":    nil,
+		})
+	})
+
 	e.GET("/health", func(c echo.Context) error {
 		return c.JSON(http.StatusOK, map[string]interface{}{
 			"success": true,
