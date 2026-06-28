@@ -19,6 +19,8 @@ type ZoneRepository interface {
 	CreateZone(zone *models.ParkingZone) error
 	GetAllZones() ([]ZoneWithAvailability, error)
 	GetZoneByID(id uint) (*ZoneWithAvailability, error)
+	UpdateZone(zone *models.ParkingZone) error
+	DeleteZone(id uint) error
 }
 
 type zoneRepository struct {
@@ -68,4 +70,19 @@ func (r *zoneRepository) GetZoneByID(id uint) (*ZoneWithAvailability, error) {
 	}
 
 	return &zone, nil
+}
+
+func (r *zoneRepository) UpdateZone(zone *models.ParkingZone) error {
+	return r.db.Save(zone).Error
+}
+
+func (r *zoneRepository) DeleteZone(id uint) error {
+	result := r.db.Delete(&models.ParkingZone{}, id)
+	if result.Error != nil {
+		return result.Error
+	}
+	if result.RowsAffected == 0 {
+		return ErrZoneNotFound
+	}
+	return nil
 }

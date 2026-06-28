@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 
 	"spotsync/handler"
 	"spotsync/models"
@@ -52,6 +53,16 @@ func main() {
 		log.Fatal("Failed to connect to database:", err)
 	} else {
 		fmt.Println("Database connection successful")
+	}
+
+	// Configure connection pooling
+	sqlDB, err := db.DB()
+	if err != nil {
+		log.Fatal("Failed to configure database connection pool:", err)
+	} else {
+		sqlDB.SetMaxIdleConns(10)
+		sqlDB.SetMaxOpenConns(100)
+		sqlDB.SetConnMaxLifetime(time.Hour)
 	}
 
 	// Auto-migrate models

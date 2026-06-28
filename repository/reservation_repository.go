@@ -87,7 +87,7 @@ func (r *reservationRepository) GetReservationsByUserID(userID uint) ([]models.R
 
 func (r *reservationRepository) GetAllReservations() ([]models.Reservation, error) {
 	var reservations []models.Reservation
-	err := r.db.Preload("Zone").Find(&reservations).Error
+	err := r.db.Preload("User").Preload("Zone").Find(&reservations).Error
 	return reservations, err
 }
 

@@ -71,12 +71,23 @@ func mapReservationsToDTO(reservations []models.Reservation) []dto.ReservationRe
 			}
 		}
 
+		var userBrief *dto.UserBrief
+		if res.User.ID != 0 {
+			userBrief = &dto.UserBrief{
+				ID:    res.User.ID,
+				Name:  res.User.Name,
+				Email: res.User.Email,
+				Role:  res.User.Role,
+			}
+		}
+
 		responses = append(responses, dto.ReservationResponse{
 			ID:           res.ID,
 			UserID:       res.UserID,
 			LicensePlate: res.LicensePlate,
 			Status:       res.Status,
 			Zone:         zoneBrief,
+			User:         userBrief,
 			CreatedAt:    res.CreatedAt.Format("2006-01-02T15:04:05Z"),
 			UpdatedAt:    res.UpdatedAt.Format("2006-01-02T15:04:05Z"),
 		})

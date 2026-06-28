@@ -15,4 +15,5 @@ type ParkingZoneResponse struct {
 	AvailableSpots int     `json:"available_spots"`
 	PricePerHour   float64 `json:"price_per_hour"`
 	CreatedAt      string  `json:"created_at"`
+	UpdatedAt      string  `json:"updated_at"`
 }

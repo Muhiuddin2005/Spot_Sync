@@ -11,6 +11,13 @@ type ZoneBrief struct {
 	Type string `json:"type"`
 }
 
+type UserBrief struct {
+	ID    uint   `json:"id"`
+	Name  string `json:"name"`
+	Email string `json:"email"`
+	Role  string `json:"role"`
+}
+
 type ReservationResponse struct {
 	ID           uint       `json:"id"`
 	UserID       uint       `json:"user_id"`
@@ -18,6 +25,7 @@ type ReservationResponse struct {
 	LicensePlate string     `json:"license_plate"`
 	Status       string     `json:"status"`
 	Zone         *ZoneBrief `json:"zone,omitempty"` // Included when preloading
+	User         *UserBrief `json:"user,omitempty"` // Included when preloading
 	CreatedAt    string     `json:"created_at"`
 	UpdatedAt    string     `json:"updated_at"`
 }
